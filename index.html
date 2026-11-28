@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Лічильник">
+  <title>Облік електролічильника</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>⚡ Лічильник</h1>
+    <button id="btn-settings" class="icon-btn" aria-label="Налаштування" hidden>⚙︎</button>
+  </header>
+
+  <main>
+    <!-- Налаштування (вносяться один раз) -->
+    <section id="view-setup" class="card" hidden>
+      <h2>Параметри рахунку</h2>
+      <p class="hint">Заповнюються один раз. Потім ви вводите лише дату й показник.</p>
+      <form id="form-setup" novalidate>
+        <label>№ особового рахунку
+          <input id="s-account" inputmode="numeric" autocomplete="off" required>
+        </label>
+        <label>Назва
+          <input id="s-name" placeholder="Напр., Квартира" autocomplete="off">
+        </label>
+        <label>Тариф, грн/кВт·год
+          <input id="s-tariff" inputmode="decimal" value="4,32" required>
+        </label>
+        <label id="s-initial-wrap">Початковий показник лічильника
+          <input id="s-initial" inputmode="decimal" value="0" required>
+          <small>Від нього рахуватиметься перша різниця.</small>
+        </label>
+        <p id="setup-error" class="error" role="alert"></p>
+        <div class="row">
+          <button type="button" id="btn-setup-cancel" class="secondary" hidden>Скасувати</button>
+          <button type="submit" class="primary">Зберегти</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Основний екран -->
+    <section id="view-main" hidden>
+      <div class="card account">
+        <div>
+          <div class="muted">Особовий рахунок</div>
+          <div id="m-account" class="big"></div>
+          <div id="m-name" class="muted"></div>
+        </div>
+        <div class="right">
+          <div class="muted">Тариф</div>
+          <div id="m-tariff" class="big"></div>
+          <div class="muted">грн/кВт·год</div>
+        </div>
+      </div>
+
+      <form id="form-reading" class="card" novalidate>
+        <h2>Новий показник</h2>
+        <label>Дата показника
+          <input id="r-date" type="date" required>
+        </label>
+        <div class="pair">
+          <div class="readonly">
+            <div class="muted">Попередній</div>
+            <div id="r-previous" class="big"></div>
+          </div>
+          <label>Новий показник
+            <input id="r-current" inputmode="decimal" autocomplete="off" placeholder="0" required>
+          </label>
+        </div>
+        <div class="pair result">
+          <div>
+            <div class="muted">Різниця, кВт·год</div>
+            <div id="r-diff" class="big">—</div>
+          </div>
+          <div class="right">
+            <div class="muted">До сплати, грн</div>
+            <div id="r-sum" class="big accent">—</div>
+          </div>
+        </div>
+        <p id="reading-error" class="error" role="alert"></p>
+        <button type="submit" class="primary wide">Зберегти показник</button>
+      </form>
+
+      <section class="card">
+        <div class="row between">
+          <h2>Історія</h2>
+          <button id="btn-export" class="link" type="button">Експорт CSV</button>
+        </div>
+        <p id="history-empty" class="hint">Ще немає збережених показників.</p>
+        <ul id="history" class="history"></ul>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
