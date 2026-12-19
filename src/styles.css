@@ -71,6 +71,13 @@ input {
 }
 input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
 input:disabled { opacity: .6; }
+/* iOS Safari: date input has intrinsic min-width and overflows its container */
+input[type="date"] {
+  min-width: 0; max-width: 100%;
+  -webkit-appearance: none; appearance: none;
+  min-height: 50px;
+}
+input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 #r-current { font-size: 24px; font-weight: 600; }
 
 .account { display: flex; justify-content: space-between; gap: 12px; }

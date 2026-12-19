@@ -1,5 +1,5 @@
 // Service worker: офлайн-робота застосунку.
-const CACHE = 'meter-v1';
+const CACHE = 'meter-v2';
 const ASSETS = [
   './',
   './index.html',
